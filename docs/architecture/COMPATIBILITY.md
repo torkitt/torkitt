@@ -5,14 +5,14 @@ indépendante des autres moteurs (ADR-012).
 
 ## Mécanismes d'interopérabilité
 
-1. C ABI / FFI — connexion native.
-2. WASM Component Model — composants portables.
-3. WASI — environnement d'exécution WebAssembly.
-4. JNI — intégration Java et Kotlin.
+1. C ABI / FFI : connexion native.
+2. WASM Component Model : composants portables.
+3. WASI : environnement d'exécution WebAssembly.
+4. JNI : intégration Java et Kotlin.
 5. Python bindings.
 6. JavaScript bindings (Web et Node.js).
-7. RPC — communication entre processus et services.
-8. Protocol adapters — protocoles externes.
+7. RPC : communication entre processus et services.
+8. Protocol adapters : protocoles externes.
 
 Chaque intégration aura un **niveau de compatibilité documenté**.
 

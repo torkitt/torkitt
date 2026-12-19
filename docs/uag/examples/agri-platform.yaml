@@ -1,4 +1,4 @@
-# Représentation illustrative — pas encore le format interne définitif.
+# Représentation illustrative : pas encore le format interne définitif.
 apiVersion: torkitt.dev/v1
 kind: Application
 

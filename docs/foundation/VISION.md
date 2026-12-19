@@ -2,7 +2,7 @@
 
 ## Définition
 
-**TORKITT — Technology Orchestration, Runtime, Knowledge, Integration & Transformation.**
+**TORKITT : Technology Orchestration, Runtime, Knowledge, Integration & Transformation.**
 
 Une plateforme universelle qui orchestre les technologies, les environnements
 d'exécution, les connaissances techniques et les intégrations pour concevoir,
@@ -10,12 +10,12 @@ compiler, optimiser et déployer tous types d'applications.
 
 | Lettre | Signification |
 |---|---|
-| **T — Technology** | Unification des technologies et des écosystèmes. |
-| **O — Orchestration** | Coordination intelligente des composants et des architectures. |
-| **R — Runtime** | Exécution adaptable et multiplateforme. |
-| **K — Knowledge** | Intelligence architecturale, analyse et connaissance des systèmes. |
-| **I — Integration** | Interopérabilité des langages, outils et services. |
-| **T — Transformation** | Compilation, optimisation et adaptation. |
+| **T : Technology** | Unification des technologies et des écosystèmes. |
+| **O : Orchestration** | Coordination intelligente des composants et des architectures. |
+| **R : Runtime** | Exécution adaptable et multiplateforme. |
+| **K : Knowledge** | Intelligence architecturale, analyse et connaissance des systèmes. |
+| **I : Integration** | Interopérabilité des langages, outils et services. |
+| **T : Transformation** | Compilation, optimisation et adaptation. |
 
 L'objectif n'est pas de créer un simple framework Rust supplémentaire. TORKITT
 doit devenir une plateforme capable de **décrire, compiler, exécuter, connecter

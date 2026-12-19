@@ -48,7 +48,7 @@ TORKITT n'implémente pas un lexer ou un parser universel pour chaque langage :
 les compilateurs et parseurs spécifiques fournissent leurs AST ou métadonnées
 via des adaptateurs.
 
-## TORKITT Intermediate Representation — TIR
+## TORKITT Intermediate Representation (TIR)
 
 IR indépendante du langage source et de la plateforme cible. Elle contient :
 types, fonctions, appels, opérations, blocs de contrôle, dépendances,

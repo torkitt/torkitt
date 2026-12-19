@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted — 19 décembre 2026
+Accepted (19 décembre 2026)
 
 ## Context
 

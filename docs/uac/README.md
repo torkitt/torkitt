@@ -1,4 +1,4 @@
-# Universal Application Contract — UAC
+# Universal Application Contract (UAC)
 
 > Innovation centrale de TORKITT (ADR-007). Statut : **brouillon de spécification**, schéma non stabilisé.
 
