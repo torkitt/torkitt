@@ -29,4 +29,4 @@ des entrées · gestion des certificats · sécurité des communications.
 - `unsafe_code = "forbid"` au niveau workspace ; exceptions limitées aux crates FFI, justifiées et revues.
 - Les secrets ne sont jamais stockés dans l'UAG : seul le type de nœud `SecretReference` y figure.
 - Audit des dépendances (`cargo-deny`) à chaque pull request.
-- Signalement des vulnérabilités : voir [SECURITY.md](../../SECURITY.md).
+- Signalement des vulnérabilités : voir [SECURITY.md](../../../SECURITY.md).

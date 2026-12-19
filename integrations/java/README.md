@@ -19,5 +19,5 @@ Toolchain Java délégué (ADR-009) pour la compilation.
 ## Niveau de compatibilité
 
 Chaque intégration documente ici son niveau (voir
-[docs/architecture/COMPATIBILITY.md](../../docs/architecture/COMPATIBILITY.md)) :
+[docs/architecture/COMPATIBILITY.md](../../docs/explanation/architecture/COMPATIBILITY.md)) :
 opérations prises en charge, types pris en charge, transports, limites connues.

@@ -31,4 +31,4 @@ Le transport `native` permet des appels sans sérialisation dans le monolithe mo
 
 ## Migration Strategy
 
-Phase 2 : schéma, validation, registre. Voir docs/uac.
+Phase 2 : schéma, validation, registre. Voir docs/reference/uac.

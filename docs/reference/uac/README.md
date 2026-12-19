@@ -26,7 +26,7 @@ interface doit pouvoir être implémentée en Rust, Java, Python ou C#.
 
 ## Exemple
 
-Voir [`schemas/uac/examples/user-contract.yaml`](../../schemas/uac/examples/user-contract.yaml).
+Voir [`schemas/uac/examples/user-contract.yaml`](../../../schemas/uac/examples/user-contract.yaml).
 
 ## Implémentations multilangages
 

@@ -19,5 +19,5 @@ Intégration directe : un module Rust implémente un contrat UAC par un trait g�
 ## Niveau de compatibilité
 
 Chaque intégration documente ici son niveau (voir
-[docs/architecture/COMPATIBILITY.md](../../docs/architecture/COMPATIBILITY.md)) :
+[docs/architecture/COMPATIBILITY.md](../../docs/explanation/architecture/COMPATIBILITY.md)) :
 opérations prises en charge, types pris en charge, transports, limites connues.

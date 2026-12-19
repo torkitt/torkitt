@@ -11,4 +11,4 @@ liste, `?` pour un champ facultatif. Les types nommés (PascalCase) sont défini
 dans `spec.types`.
 
 Les exports vers Protobuf, OpenAPI, AsyncAPI et WIT seront générés à partir de
-cette représentation (Phase 2). Voir [docs/uac](../../docs/uac/README.md).
+cette représentation (Phase 2). Voir [docs/uac](../../docs/reference/uac/README.md).

@@ -9,4 +9,4 @@
 Le schéma vérifie la **forme**. Les règles qui demandent de connaître tout le
 graphe (unicité des identifiants, références existantes, cycles interdits,
 cohérence des contrats) relèvent du Graph Engine (`torkitt-graph-validator`,
-Phase 2). Voir [docs/uag](../../docs/uag/README.md).
+Phase 2). Voir [docs/uag](../../docs/reference/uag/README.md).

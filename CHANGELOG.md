@@ -6,6 +6,7 @@ Format : [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; versionnemen
 ## [Unreleased]
 
 ### Added
+- Documentation réorganisée selon Diátaxis (tutoriels, guides pratiques, référence, explications), index `docs/README.md`, guide de style et vérification des liens en CI.
 - Schémas JSON UAG (`application`, `graph`) et UAC (`contract`) en brouillon v1, avec exemples et suite de conformité (`conformance/`), validés en CI.
 - Dossiers `integrations/` (13 langages), `platforms/`, `templates/`, `examples/` (avec `hello-world`), `tests/`, `tools/`.
 - `benchmarks/` : méthodologie ADR-016 et premier benchmark Criterion (`torkitt-bench-core`).
