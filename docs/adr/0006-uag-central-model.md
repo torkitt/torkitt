@@ -32,4 +32,4 @@ La construction du graphe doit rester incrémentale pour les grands projets.
 
 ## Migration Strategy
 
-Schéma `torkitt.dev/v1` en Phase 2. Voir docs/uag.
+Schéma `torkitt.dev/v1` en Phase 2. Voir docs/reference/uag.

@@ -23,24 +23,24 @@ développement et la gouvernance du projet.
 ## Table des matières
 
 1. [Vision et positionnement](VISION.md)
-2. [Décisions architecturales fondamentales](../adr/README.md)
+2. [Décisions architecturales fondamentales](../../adr/README.md)
 3. [Architecture globale](../architecture/OVERVIEW.md) · [Moteurs](../architecture/ENGINES.md)
-4. [Universal Application Graph (UAG)](../uag/README.md)
-5. [Universal Application Contract (UAC)](../uac/README.md)
+4. [Universal Application Graph (UAG)](../../reference/uag/README.md)
+5. [Universal Application Contract (UAC)](../../reference/uac/README.md)
 6. [Compilateur hybride et TIR](../compiler/README.md)
 7. [Runtime et ARE](../architecture/RUNTIME.md)
 8. [Universal Compatibility Layer](../architecture/COMPATIBILITY.md)
 9. [Sécurité et permissions](../architecture/SECURITY.md)
-10. [Registre des ADR](../adr/README.md)
+10. [Registre des ADR](../../adr/README.md)
 11. [Monorepo et règles Cargo](../architecture/CORE.md)
 12. [CLI officielle](#12-cli-officielle)
-13. [Plan de développement et MVP](../roadmap/ROADMAP.md)
+13. [Plan de développement et MVP](../../roadmap/ROADMAP.md)
 14. [Qualité, benchmarks et gouvernance](#15-qualité-benchmarks-et-gouvernance-technique)
 15. [Risques majeurs](#16-risques-majeurs-et-mesures-de-maîtrise)
 16. [Innovations propriétaires](#17-innovations-propriétaires)
 17. [Principes non négociables](PRINCIPLES.md)
 18. [Références techniques](#19-références-techniques-de-fondation)
-19. [Ordre de construction](../roadmap/ROADMAP.md#ordre-de-priorité-technique)
+19. [Ordre de construction](../../roadmap/ROADMAP.md#ordre-de-priorité-technique)
 
 ## Résumé
 
@@ -128,11 +128,11 @@ documentées.
 La CI doit vérifier : compilation de toutes les crates, formatage, Clippy, tests
 unitaires, tests d'intégration, vérification des dépendances, audit de sécurité,
 tests de compatibilité, conformité des schémas, benchmarks sélectionnés.
-L'état actuel est décrit dans [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml).
+L'état actuel est décrit dans [`.github/workflows/ci.yml`](../../../.github/workflows/ci.yml).
 
 ### 15.3 Gouvernance
 
-Voir [GOVERNANCE.md](../../GOVERNANCE.md).
+Voir [GOVERNANCE.md](../../../GOVERNANCE.md).
 
 ## 16. Risques majeurs et mesures de maîtrise
 

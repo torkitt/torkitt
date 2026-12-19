@@ -21,7 +21,7 @@ Crates prévues dans `crates/core/` :
 torkitt/
 ├── Cargo.toml              workspace (resolver 3, edition 2024)
 ├── rust-toolchain.toml
-├── docs/                   foundation, architecture, adr, uag, uac, compiler, roadmap
+├── docs/                   tutorials, how-to, reference, explanation, adr, roadmap (Diátaxis)
 ├── crates/
 │   ├── core/               torkitt-core, -types, -error, -config
 │   ├── graph/              torkitt-graph, -graph-schema, -graph-validator, -graph-resolver

@@ -10,7 +10,7 @@ Les contrats doivent évoluer sans casser les consommateurs.
 
 ## Decision
 
-Proposition : règles de compatibilité formelles (voir docs/uac), vérification automatique des changements incompatibles et migrations explicites.
+Proposition : règles de compatibilité formelles (voir docs/reference/uac), vérification automatique des changements incompatibles et migrations explicites.
 
 ## Alternatives
 

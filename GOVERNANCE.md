@@ -25,7 +25,7 @@ Mainteneur principal actuel : [@ivan-14-dev](https://github.com/ivan-14-dev).
 
 - Les crates suivent [SemVer](https://semver.org/). Avant 1.0, une version mineure peut contenir des ruptures, documentées dans `CHANGELOG.md`.
 - Les formats UAG et UAC portent leur propre `apiVersion` (`torkitt.dev/v1`, …) et sont versionnés indépendamment des crates.
-- Les contrats UAC suivent les règles de compatibilité décrites dans [docs/uac](docs/uac/README.md#compatibilité-des-versions).
+- Les contrats UAC suivent les règles de compatibilité décrites dans [docs/uac](docs/reference/uac/README.md#compatibilité-des-versions).
 
 ## Évolution de la gouvernance
 

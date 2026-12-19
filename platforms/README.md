@@ -14,4 +14,4 @@ système, scripts de construction croisée.
 | [`embedded/`](embedded/) | Embedded Linux (Tier B), microcontrôleurs (Tier C) | Tier B / C |
 
 Les niveaux sont des objectifs, pas des certifications. Voir
-[docs/architecture/COMPATIBILITY.md](../docs/architecture/COMPATIBILITY.md).
+[docs/architecture/COMPATIBILITY.md](../docs/explanation/architecture/COMPATIBILITY.md).

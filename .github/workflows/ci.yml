@@ -39,7 +39,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Plateformes Tier A (docs/architecture/COMPATIBILITY.md)
+        # Plateformes Tier A (docs/explanation/architecture/COMPATIBILITY.md)
         os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
@@ -64,7 +64,7 @@ jobs:
       - uses: EmbarkStudios/cargo-deny-action@v2
 
   schemas:
-    name: UAG/UAC schemas & conformance
+    name: Schemas, conformance & doc links
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -73,3 +73,4 @@ jobs:
           python-version: "3.12"
       - run: pip install jsonschema pyyaml
       - run: python3 tools/scripts/validate_schemas.py
+      - run: python3 tools/scripts/check_links.py

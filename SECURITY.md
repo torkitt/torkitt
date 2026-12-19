@@ -27,6 +27,6 @@ Engagements des mainteneurs :
 ## Principes
 
 La sécurité traverse le Core, le Compiler, les Contracts, les Plugins et le
-Runtime (voir [docs/architecture/SECURITY.md](docs/architecture/SECURITY.md)).
+Runtime (voir [docs/architecture/SECURITY.md](docs/explanation/architecture/SECURITY.md)).
 La vérification à la compilation ne remplace jamais le contrôle d'accès à
 l'exécution.

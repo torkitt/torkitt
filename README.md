@@ -157,9 +157,9 @@ Sorties illustratives de la CLI cible.
    LLVM / Native   Cranelift / JIT    WASM / WASI    Toolchains externes
 ```
 
-Détails : [docs/architecture](docs/architecture/OVERVIEW.md) ·
-[compilateur](docs/compiler/README.md) · [UAG](docs/uag/README.md) ·
-[UAC](docs/uac/README.md) · [ADR](docs/adr/README.md).
+Détails : [docs/architecture](docs/explanation/architecture/OVERVIEW.md) ·
+[compilateur](docs/explanation/compiler/README.md) · [UAG](docs/reference/uag/README.md) ·
+[UAC](docs/reference/uac/README.md) · [ADR](docs/adr/README.md).
 
 ---
 
@@ -183,10 +183,20 @@ Voir [docs/roadmap/ROADMAP.md](docs/roadmap/ROADMAP.md).
 
 ## [*] Documentation
 
-| Section | Lien |
+Organisée selon [Diátaxis](https://diataxis.fr/) : [index complet](docs/README.md).
+
+| Type | Point d'entrée |
 |---|---|
-| Spécification fondatrice | [docs/foundation/FOUNDATION.md](docs/foundation/FOUNDATION.md) |
-| Vision · Principes · Glossaire | [VISION](docs/foundation/VISION.md) · [PRINCIPLES](docs/foundation/PRINCIPLES.md) · [GLOSSARY](docs/foundation/GLOSSARY.md) |
+| Tutoriels | [Premiers pas](docs/tutorials/getting-started.md) |
+| Guides pratiques | [docs/how-to](docs/how-to/README.md) |
+| Référence | [UAG](docs/reference/uag/README.md) · [UAC](docs/reference/uac/README.md) · [CLI](docs/reference/cli.md) · [Glossaire](docs/reference/GLOSSARY.md) |
+| Explications | [Spécification fondatrice](docs/explanation/foundation/FOUNDATION.md) · [Architecture](docs/explanation/architecture/OVERVIEW.md) |
+| Décisions | [ADR](docs/adr/README.md) · [Roadmap](docs/roadmap/ROADMAP.md) |
+| Projet | [CONTRIBUTING](CONTRIBUTING.md) · [GOVERNANCE](GOVERNANCE.md) · [SECURITY](SECURITY.md) |
+
+---|---|
+| Spécification fondatrice | [docs/foundation/FOUNDATION.md](docs/explanation/foundation/FOUNDATION.md) |
+| Vision · Principes · Glossaire | [VISION](docs/explanation/foundation/VISION.md) · [PRINCIPLES](docs/explanation/foundation/PRINCIPLES.md) · [GLOSSARY](docs/reference/GLOSSARY.md) |
 | Contribuer | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Gouvernance | [GOVERNANCE.md](GOVERNANCE.md) |
 | Sécurité | [SECURITY.md](SECURITY.md) |

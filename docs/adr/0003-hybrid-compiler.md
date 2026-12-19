@@ -32,4 +32,4 @@ Les optimisations ne sont activées que lorsqu'elles sont correctes pour le lang
 
 ## Migration Strategy
 
-Phase 3 : AST initial, sémantique, TIR, backend natif. Voir docs/compiler.
+Phase 3 : AST initial, sémantique, TIR, backend natif. Voir docs/explanation/compiler.

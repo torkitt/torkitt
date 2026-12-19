@@ -19,5 +19,5 @@ Premier langage non Rust du MVP : appel d'une implémentation Python depuis un s
 ## Niveau de compatibilité
 
 Chaque intégration documente ici son niveau (voir
-[docs/architecture/COMPATIBILITY.md](../../docs/architecture/COMPATIBILITY.md)) :
+[docs/architecture/COMPATIBILITY.md](../../docs/explanation/architecture/COMPATIBILITY.md)) :
 opérations prises en charge, types pris en charge, transports, limites connues.
