@@ -1,0 +1,9 @@
+# reason: un contrat doit déclarer au moins une opération
+apiVersion: torkitt.dev/v1
+kind: Contract
+metadata:
+  name: empty
+  version: 1.0.0
+spec:
+  service: Empty
+  operations: []

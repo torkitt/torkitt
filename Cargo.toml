@@ -5,6 +5,7 @@ resolver = "3"
 # Groupes prévus : core, graph, contracts, compiler, runtime, compatibility.
 members = [
     "crates/core/*",
+    "benchmarks/core",
 ]
 
 [workspace.package]
@@ -24,6 +25,7 @@ torkitt-core = { path = "crates/core/torkitt-core", version = "0.1.0" }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
 tracing = "0.1"
+criterion = { version = "0.8", default-features = false, features = ["cargo_bench_support"] }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
 
 [workspace.lints.rust]

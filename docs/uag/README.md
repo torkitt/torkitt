@@ -57,7 +57,7 @@ statique et la détection de problèmes architecturaux.
 
 ## Exemple déclaratif
 
-Voir [`examples/agri-platform.yaml`](examples/agri-platform.yaml). Ce format est
+Voir [`schemas/uag/examples/agri-platform.yaml`](../../schemas/uag/examples/agri-platform.yaml). Ce format est
 une représentation lisible ; il ne constitue pas encore le format interne
 définitif du compilateur.
 

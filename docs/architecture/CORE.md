@@ -42,9 +42,10 @@ torkitt/
 └── tools/                  scripts, generators, release, development
 ```
 
-Les répertoires sont créés **au moment où ils reçoivent du contenu réel**, pour
-garder un dépôt propre et compilable. Les membres du workspace sont ajoutés au
-`Cargo.toml` racine au fur et à mesure de leur implémentation.
+Tous les répertoires de premier niveau existent et contiennent un `README.md`
+qui décrit leur rôle, leur contenu prévu et la phase concernée. Les membres du
+workspace sont ajoutés au `Cargo.toml` racine au fur et à mesure de leur
+implémentation.
 
 ## Conventions Cargo
 

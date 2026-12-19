@@ -1,0 +1,8 @@
+# reason: une relation doit être l'un des 13 types définis
+apiVersion: torkitt.dev/v1
+kind: Graph
+nodes:
+  - { id: module/a, type: Module, name: a, schemaVersion: 0.1.0 }
+  - { id: module/b, type: Module, name: b, schemaVersion: 0.1.0 }
+edges:
+  - { from: module/a, to: module/b, relation: LINKS_TO }

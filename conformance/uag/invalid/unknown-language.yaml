@@ -1,0 +1,10 @@
+# reason: language doit appartenir à la liste des langages pris en charge
+apiVersion: torkitt.dev/v1
+kind: Application
+metadata:
+  name: app
+  version: 0.1.0
+spec:
+  modules:
+    - name: core
+      language: cobol
