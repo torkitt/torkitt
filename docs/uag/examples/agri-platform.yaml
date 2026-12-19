@@ -1,0 +1,41 @@
+# Représentation illustrative — pas encore le format interne définitif.
+apiVersion: torkitt.dev/v1
+kind: Application
+
+metadata:
+  name: agri-platform
+  version: 0.1.0
+
+spec:
+  targets:
+    - web
+    - android
+    - linux
+
+  modules:
+    - name: identity
+      language: rust
+
+    - name: analytics
+      language: python
+
+    - name: notifications
+      language: java
+
+  data:
+    providers:
+      - name: primary
+        type: postgresql
+
+  services:
+    - name: user-service
+      implementation: identity
+      contract: user-contract
+
+    - name: analytics-service
+      implementation: analytics
+      contract: analytics-contract
+
+  security:
+    authentication: oidc
+    authorization: policy-based
