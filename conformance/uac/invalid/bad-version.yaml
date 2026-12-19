@@ -1,0 +1,10 @@
+# reason: la version doit être MAJOR.MINOR.PATCH
+apiVersion: torkitt.dev/v1
+kind: Contract
+metadata:
+  name: user-contract
+  version: "1.0"
+spec:
+  service: UserService
+  operations:
+    - name: get_user

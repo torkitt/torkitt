@@ -1,0 +1,11 @@
+apiVersion: torkitt.dev/v1
+kind: Contract
+metadata:
+  name: ping
+  version: 0.1.0
+spec:
+  service: Ping
+  operations:
+    - name: ping
+      output:
+        type: string

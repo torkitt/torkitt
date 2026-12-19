@@ -1,0 +1,54 @@
+# Forme normalisée (graphe) d'une partie de agri-platform.
+apiVersion: torkitt.dev/v1
+kind: Graph
+
+nodes:
+  - id: application/agri-platform
+    type: Application
+    name: agri-platform
+    schemaVersion: 0.1.0
+
+  - id: module/identity
+    type: Module
+    name: identity
+    schemaVersion: 0.1.0
+    properties:
+      language: rust
+
+  - id: module/analytics
+    type: Module
+    name: analytics
+    schemaVersion: 0.1.0
+    properties:
+      language: python
+
+  - id: service/user-service
+    type: Service
+    name: user-service
+    schemaVersion: 0.1.0
+
+  - id: contract/user-contract
+    type: Contract
+    name: user-contract
+    schemaVersion: 1.0.0
+
+  - id: database/primary
+    type: Database
+    name: primary
+    schemaVersion: 0.1.0
+    properties:
+      engine: postgresql
+
+  - id: secret-reference/primary-db-credentials
+    type: SecretReference
+    name: primary-db-credentials
+    schemaVersion: 0.1.0
+
+edges:
+  - { from: application/agri-platform, to: module/identity, relation: CONTAINS }
+  - { from: application/agri-platform, to: module/analytics, relation: CONTAINS }
+  - { from: module/identity, to: service/user-service, relation: IMPLEMENTS }
+  - { from: service/user-service, to: contract/user-contract, relation: EXPOSES }
+  - { from: module/analytics, to: contract/user-contract, relation: CONSUMES }
+  - { from: service/user-service, to: database/primary, relation: PERSISTS_TO }
+  - { from: database/primary, to: secret-reference/primary-db-credentials, relation: DEPENDS_ON }

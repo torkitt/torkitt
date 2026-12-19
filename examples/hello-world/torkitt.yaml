@@ -1,0 +1,19 @@
+apiVersion: torkitt.dev/v1
+kind: Application
+
+metadata:
+  name: hello-world
+  version: 0.1.0
+  description: Application TORKITT minimale.
+
+spec:
+  targets:
+    - linux
+
+  modules:
+    - name: greeter
+      language: rust
+      path: src
+
+  runtime:
+    mode: modular-monolith

@@ -8,6 +8,13 @@ metadata:
 spec:
   service: UserService
 
+  types:
+    User:
+      id: UUID
+      name: string
+      email: string
+      created_at: Timestamp
+
   operations:
     - name: get_user
 

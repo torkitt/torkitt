@@ -22,7 +22,7 @@ des tâches et mesure de la capacité de développement.
 - [x] Créer le monorepo.
 - [x] Définir les ADR (001 à 016).
 - [x] Établir les conventions de code (rustfmt, clippy, lints workspace).
-- [ ] Définir les premiers schémas UAG/UAC formels (`schemas/`).
+- [x] Définir les premiers schémas UAG/UAC formels (`schemas/`, brouillon v1).
 - [x] Mettre en place la CI.
 - [x] Créer les règles de contribution et de versionnement.
 

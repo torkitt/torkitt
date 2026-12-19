@@ -1,0 +1,7 @@
+# reason: metadata.name doit être en kebab-case
+apiVersion: torkitt.dev/v1
+kind: Application
+metadata:
+  name: Hello_World
+  version: 0.1.0
+spec: {}

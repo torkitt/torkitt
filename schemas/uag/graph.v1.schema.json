@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://torkitt.dev/schemas/uag/graph.v1.schema.json",
+  "title": "TORKITT Universal Application Graph",
+  "description": "Forme normalisée du graphe UAG : nœuds typés et relations typées. Brouillon v1.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "nodes", "edges"],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": { "const": "torkitt.dev/v1" },
+    "kind": { "const": "Graph" },
+    "nodes": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/node" }
+    },
+    "edges": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/edge" }
+    }
+  },
+  "$defs": {
+    "nodeId": {
+      "description": "Identifiant unique : <type en kebab-case>/<identifiant>.",
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*/[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+    },
+    "nodeType": {
+      "enum": [
+        "Application", "Module", "Component", "Screen", "Service", "Function",
+        "Entity", "Database", "Table", "API", "Endpoint", "Contract", "Event",
+        "Workflow", "Task", "Policy", "Permission", "SecretReference", "Plugin",
+        "ExternalSystem", "Runtime", "DeploymentTarget"
+      ]
+    },
+    "relation": {
+      "enum": [
+        "CONTAINS", "DEPENDS_ON", "IMPLEMENTS", "EXPOSES", "CONSUMES", "PRODUCES",
+        "CALLS", "PUBLISHES", "SUBSCRIBES", "AUTHORIZES", "PERSISTS_TO", "RENDERS",
+        "DEPLOYS_TO"
+      ]
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "name", "schemaVersion"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/nodeId" },
+        "type": { "$ref": "#/$defs/nodeType" },
+        "name": { "type": "string", "minLength": 1 },
+        "schemaVersion": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+        },
+        "metadata": { "type": "object" },
+        "properties": { "type": "object" },
+        "constraints": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "provenance": {
+          "type": "object",
+          "properties": {
+            "file": { "type": "string" },
+            "line": { "type": "integer", "minimum": 1 },
+            "generatedBy": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["from", "to", "relation"],
+      "additionalProperties": false,
+      "properties": {
+        "from": { "$ref": "#/$defs/nodeId" },
+        "to": { "$ref": "#/$defs/nodeId" },
+        "relation": { "$ref": "#/$defs/relation" },
+        "cycleAllowed": {
+          "description": "Déclare explicitement un cycle légitime (workflow, graphe de données).",
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  }
+}

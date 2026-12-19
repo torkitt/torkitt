@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://torkitt.dev/schemas/uag/application.v1.schema.json",
+  "title": "TORKITT Application (UAG Source Graph)",
+  "description": "Déclaration lisible d'une application TORKITT. Brouillon v1 : pas encore le format interne définitif du compilateur.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": { "const": "torkitt.dev/v1" },
+    "kind": { "const": "Application" },
+    "metadata": { "$ref": "#/$defs/metadata" },
+    "spec": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "targets": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/target" }
+        },
+        "modules": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/module" }
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "providers": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/dataProvider" }
+            }
+          }
+        },
+        "services": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/service" }
+        },
+        "security": { "$ref": "#/$defs/security" },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "enum": ["modular-monolith", "multi-process", "distributed", "embedded"],
+              "default": "modular-monolith"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 128
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["name", "version"],
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "version": { "$ref": "#/$defs/version" },
+        "description": { "type": "string" },
+        "labels": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "target": {
+      "enum": ["web", "android", "ios", "linux", "windows", "macos", "wasm", "embedded"]
+    },
+    "language": {
+      "enum": ["rust", "c", "cpp", "python", "java", "kotlin", "csharp", "javascript", "typescript", "go", "swift", "php", "ruby"]
+    },
+    "module": {
+      "type": "object",
+      "required": ["name", "language"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "language": { "$ref": "#/$defs/language" },
+        "path": { "type": "string" },
+        "dependsOn": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/identifier" }
+        },
+        "integration": {
+          "description": "Mode d'intégration (ADR-009).",
+          "enum": ["direct", "delegated", "ffi", "runtime", "rpc"]
+        }
+      }
+    },
+    "dataProvider": {
+      "type": "object",
+      "required": ["name", "type"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "type": { "enum": ["postgresql", "sqlite", "mysql", "mongodb", "redis", "external"] },
+        "secret": {
+          "description": "Référence vers un secret (SecretReference). Jamais la valeur du secret.",
+          "type": "string"
+        }
+      }
+    },
+    "service": {
+      "type": "object",
+      "required": ["name", "implementation", "contract"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "$ref": "#/$defs/identifier" },
+        "implementation": {
+          "description": "Nom du module qui implémente le service.",
+          "$ref": "#/$defs/identifier"
+        },
+        "contract": {
+          "description": "Nom du contrat UAC, éventuellement suivi de @version.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*(@(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*))?$"
+        },
+        "persistsTo": { "$ref": "#/$defs/identifier" }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "authentication": { "enum": ["none", "oidc", "oauth2", "api-key", "mtls"] },
+        "authorization": { "enum": ["none", "rbac", "abac", "policy-based"] }
+      }
+    }
+  }
+}

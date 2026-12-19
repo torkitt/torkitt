@@ -1,0 +1,25 @@
+[package]
+name = "torkitt-bench-core"
+description = "Benchmarks reproductibles du Core Engine de TORKITT."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+path = "src/lib.rs"
+bench = false
+
+[dev-dependencies]
+torkitt-core.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "core"
+harness = false
+
+[lints]
+workspace = true
