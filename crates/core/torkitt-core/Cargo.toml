@@ -1,0 +1,18 @@
+[package]
+name = "torkitt-core"
+description = "TORKITT Core Engine (E01): foundations and primitives shared by every engine."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+readme = "README.md"
+keywords = ["torkitt", "framework", "polyglot", "compiler", "runtime"]
+categories = ["development-tools"]
+
+[dependencies]
+
+[lints]
+workspace = true

@@ -1,0 +1,32 @@
+apiVersion: torkitt.dev/v1
+kind: Contract
+
+metadata:
+  name: user-contract
+  version: 1.0.0
+
+spec:
+  service: UserService
+
+  operations:
+    - name: get_user
+
+      input:
+        id: UUID
+
+      output:
+        type: User
+
+      errors:
+        - NOT_FOUND
+        - UNAUTHORIZED
+
+      security:
+        authentication: required
+        permissions:
+          - users.read
+
+      transport:
+        - native
+        - grpc
+        - http

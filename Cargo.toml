@@ -1,0 +1,42 @@
+[workspace]
+resolver = "3"
+
+# Les membres sont ajoutés au fur et à mesure de leur implémentation.
+# Groupes prévus : core, graph, contracts, compiler, runtime, compatibility.
+members = [
+    "crates/core/*",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0 OR MIT"
+repository = "https://github.com/torkitt/torkitt"
+homepage = "https://github.com/torkitt/torkitt"
+authors = ["The TORKITT Contributors"]
+
+[workspace.dependencies]
+# Crates internes
+torkitt-core = { path = "crates/core/torkitt-core", version = "0.1.0" }
+
+# Dépendances externes (versions auditées en CI via cargo-deny)
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tracing = "0.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
