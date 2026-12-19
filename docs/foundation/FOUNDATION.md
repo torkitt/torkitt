@@ -1,11 +1,11 @@
-# TORKITT — Foundation Specification v1.0
+# TORKITT : Foundation Specification v1.0
 
 | | |
 |---|---|
-| **Nom** | TORKITT — Technology Orchestration, Runtime, Knowledge, Integration & Transformation |
-| **Sous-titre** | Universal Application Framework — *Build Beyond Limits.* |
+| **Nom** | TORKITT : Technology Orchestration, Runtime, Knowledge, Integration & Transformation |
+| **Sous-titre** | Universal Application Framework : *Build Beyond Limits.* |
 | **Classification** | Plateforme universelle de développement et d'exécution logicielle |
-| **Statut** | Foundation architecture — initial engineering baseline |
+| **Statut** | Foundation architecture : initial engineering baseline |
 | **Date** | 19 décembre 2026 |
 | **Core language** | Rust |
 | **Language model** | Polyglot |
@@ -25,8 +25,8 @@ développement et la gouvernance du projet.
 1. [Vision et positionnement](VISION.md)
 2. [Décisions architecturales fondamentales](../adr/README.md)
 3. [Architecture globale](../architecture/OVERVIEW.md) · [Moteurs](../architecture/ENGINES.md)
-4. [Universal Application Graph — UAG](../uag/README.md)
-5. [Universal Application Contract — UAC](../uac/README.md)
+4. [Universal Application Graph (UAG)](../uag/README.md)
+5. [Universal Application Contract (UAC)](../uac/README.md)
 6. [Compilateur hybride et TIR](../compiler/README.md)
 7. [Runtime et ARE](../architecture/RUNTIME.md)
 8. [Universal Compatibility Layer](../architecture/COMPATIBILITY.md)

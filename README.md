@@ -53,7 +53,7 @@ Backend, Cloud, Embarqué, Graphics, IA.
 ```
 
 > [!WARNING]
-> **Phase 0 — Foundation.** Le dépôt contient la spécification, les ADR et le
+> **Phase 0 : Foundation.** Le dépôt contient la spécification, les ADR et le
 > noyau minimal `torkitt-core`. La CLI ci-dessous est l'**interface cible** de la
 > Phase 1 : elle n'est pas encore exécutable.
 

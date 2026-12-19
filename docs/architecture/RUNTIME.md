@@ -16,7 +16,7 @@ Le monolithe modulaire évite d'imposer une architecture distribuée aux petits
 projets ; la séparation en processus ou services se fait progressivement, sans
 réécriture.
 
-## Adaptive Runtime Engine — ARE
+## Adaptive Runtime Engine (ARE)
 
 L'ARE sélectionne et adapte les stratégies d'exécution selon : ressources
 matérielles, type de charge, contraintes mémoire, nombre de tâches, besoins

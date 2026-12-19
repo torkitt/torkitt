@@ -84,8 +84,8 @@ Ces règles seront contrôlées par des tests d'architecture en CI.
 
 ## Pour aller plus loin
 
-- [CORE.md](CORE.md) — Core Engine et organisation du monorepo
-- [ENGINES.md](ENGINES.md) — les 18 moteurs
-- [RUNTIME.md](RUNTIME.md) — modèles d'exécution et ARE
-- [COMPATIBILITY.md](COMPATIBILITY.md) — plateformes et interopérabilité
-- [SECURITY.md](SECURITY.md) — sécurité transversale
+- [CORE.md](CORE.md) : Core Engine et organisation du monorepo
+- [ENGINES.md](ENGINES.md) : les 18 moteurs
+- [RUNTIME.md](RUNTIME.md) : modèles d'exécution et ARE
+- [COMPATIBILITY.md](COMPATIBILITY.md) : plateformes et interopérabilité
+- [SECURITY.md](SECURITY.md) : sécurité transversale

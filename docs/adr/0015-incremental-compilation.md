@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed — 19 décembre 2026
+Proposed (19 décembre 2026)
 
 ## Context
 

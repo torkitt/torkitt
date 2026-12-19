@@ -1,6 +1,6 @@
 # Contribuer à TORKITT
 
-Merci de votre intérêt pour TORKITT. Le projet est en **Phase 0 — Foundation** :
+Merci de votre intérêt pour TORKITT. Le projet est en **Phase 0 : Foundation** :
 les contributions les plus utiles aujourd'hui portent sur la spécification, les
 ADR, les schémas UAG/UAC et l'outillage.
 

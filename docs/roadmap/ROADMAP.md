@@ -16,7 +16,7 @@ des tâches et mesure de la capacité de développement.
 | 7 | Production & Distribution | Version bêta pour projets réels | ⚪ |
 | 8 | TORKITT 1.0 | Première version stable | ⚪ |
 
-## Phase 0 — Foundation
+## Phase 0 : Foundation
 
 - [x] Valider la Foundation Specification.
 - [x] Créer le monorepo.
@@ -26,40 +26,40 @@ des tâches et mesure de la capacité de développement.
 - [x] Mettre en place la CI.
 - [x] Créer les règles de contribution et de versionnement.
 
-## Phase 1 — Core & CLI
+## Phase 1 : Core & CLI
 
 Core Engine · types et erreurs · configuration · CLI (`torkitt`) · gestion des
 modules · première application minimale · tests et documentation.
 
-## Phase 2 — UAG & UAC
+## Phase 2 (UAG) & UAC
 
 Schémas UAG · construction des graphes · validation des dépendances · schémas
 UAC · validation des contrats · registre des contrats · tests de conformité.
 
-## Phase 3 — Compiler & Runtime
+## Phase 3 : Compiler & Runtime
 
 AST initial · analyse sémantique · TIR · optimisations initiales · backend
 natif · runtime natif · compilation incrémentale initiale.
 
-## Phase 4 — Backend & Data
+## Phase 4 : Backend & Data
 
 HTTP · routing · middleware · sérialisation · PostgreSQL · SQLite · gestion des
 entités · APIs générées à partir des contrats.
 
-## Phase 5 — Polyglot Integration
+## Phase 5 : Polyglot Integration
 
 C ABI · Python · Java · JavaScript · WebAssembly · RPC · tests d'interopérabilité.
 
-## Phase 6 — UI & Graphics
+## Phase 6 : UI & Graphics
 
 UI Model · adaptateurs Web, Desktop, Mobile · Graphics Engine · événements et état.
 
-## Phase 7 — Production & Distribution
+## Phase 7 : Production & Distribution
 
 Security Engine avancé · plugins · observabilité · packaging · Deployment
 Engine · benchmarks · conformance suite · documentation complète.
 
-## Phase 8 — TORKITT 1.0
+## Phase 8 : TORKITT 1.0
 
 API publique stabilisée · formats UAG/UAC versionnés · toolchains certifiés ·
 CI multiplateforme · documentation complète · audit de sécurité · benchmarks
@@ -84,7 +84,7 @@ principes centraux fonctionnent ensemble.
 | Compatibility | Rust et premier adaptateur Python |
 | Tests | Unitaires, intégration et benchmarks initiaux |
 
-Démonstration attendue — le premier projet TORKITT devra pouvoir :
+Démonstration attendue : le premier projet TORKITT devra pouvoir :
 
 1. Déclarer une application.
 2. Définir un service.
@@ -98,14 +98,14 @@ Démonstration attendue — le premier projet TORKITT devra pouvoir :
 
 ## Ordre de priorité technique
 
-1. **Foundation & Repository** — spécifications, ADR, workspace Cargo, CI et conventions.
-2. **Core Engine** — types, erreurs, configuration, interfaces et primitives.
-3. **UAG & UAC** — modèle architectural universel et contrats.
-4. **Compiler & TIR** — analyse, validation, représentation intermédiaire et génération.
-5. **Native Runtime** — première exécution stable et mesurable.
-6. **Backend & Data** — première catégorie d'applications réellement utilisables.
-7. **Polyglot & UI** — extension vers les autres langages et interfaces.
-8. **Advanced Engines** — IA, Graphics, Embedded, Distributed et Cloud.
+1. **Foundation & Repository** : spécifications, ADR, workspace Cargo, CI et conventions.
+2. **Core Engine** : types, erreurs, configuration, interfaces et primitives.
+3. **UAG & UAC** : modèle architectural universel et contrats.
+4. **Compiler & TIR** : analyse, validation, représentation intermédiaire et génération.
+5. **Native Runtime** : première exécution stable et mesurable.
+6. **Backend & Data** : première catégorie d'applications réellement utilisables.
+7. **Polyglot & UI** : extension vers les autres langages et interfaces.
+8. **Advanced Engines** : IA, Graphics, Embedded, Distributed et Cloud.
 
 On ne commence pas par les interfaces, les jeux, l'IA ou l'embarqué : on
 commence par le mécanisme qui permettra à toutes ces technologies de coexister.

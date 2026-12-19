@@ -1,4 +1,4 @@
-# Universal Application Graph — UAG
+# Universal Application Graph (UAG)
 
 > Innovation centrale de TORKITT (ADR-006). Statut : **brouillon de spécification**, schéma non stabilisé.
 
@@ -13,7 +13,7 @@ composants UI, les services, les entités, les APIs, les autorisations, les
 événements, les workflows et les dépendances. TORKITT les représente dans un
 graphe commun.
 
-Exemple — une application de gestion agricole peut contenir un composant Web,
+Exemple : une application de gestion agricole peut contenir un composant Web,
 une application Android, un service Java, un moteur d'analyse Python, une base
 PostgreSQL, un système de notifications et un service d'authentification. L'UAG
 décrit leurs relations sans imposer un langage unique.
