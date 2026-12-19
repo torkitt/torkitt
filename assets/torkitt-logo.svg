@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">TORKITT</title>
+  <desc id="desc">Logo TORKITT : la lettre T en forme de marteau dont le manche est un éclair.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2133"/>
+      <stop offset="1" stop-color="#0a0d14"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef2f7"/>
+      <stop offset="0.45" stop-color="#9aa6b8"/>
+      <stop offset="0.55" stop-color="#6b778a"/>
+      <stop offset="1" stop-color="#3a4252"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa9ff"/>
+      <stop offset="1" stop-color="#1f5fd1"/>
+    </linearGradient>
+    <linearGradient id="bolt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#9fe8ff"/>
+      <stop offset="1" stop-color="#2f7bff"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+
+  <!-- Manche : l'éclair, la tige du T -->
+  <polygon filter="url(#glow)" fill="url(#bolt)"
+    points="214,206 298,206 270,290 330,290 206,478 240,342 180,342"/>
+
+  <!-- Tête du marteau : la barre du T -->
+  <g stroke="#1a2029" stroke-width="6" stroke-linejoin="round">
+    <path d="M70 70 h70 v24 h232 v-24 h70 v152 h-70 v-24 h-232 v24 h-70 z" fill="url(#steel)"/>
+    <rect x="204" y="198" width="104" height="26" rx="6" fill="url(#band)"/>
+  </g>
+  <path d="M76 76 h58 v14 h-58 z M378 76 h58 v14 h-58 z M146 100 h220 v10 h-220 z" fill="#ffffff" opacity="0.45"/>
+  <rect x="140" y="94" width="14" height="104" fill="url(#band)"/>
+  <rect x="358" y="94" width="14" height="104" fill="url(#band)"/>
+  <text x="256" y="168" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-weight="bold" font-size="56" fill="#1a2029" opacity="0.55">TK</text>
+
+  <!-- Étincelles -->
+  <g fill="#9fe8ff" filter="url(#glow)">
+    <polygon points="118,282 140,268 130,294 152,290 112,330 124,302 104,304"/>
+    <polygon points="384,262 406,250 396,276 418,272 378,312 390,284 370,286"/>
+  </g>
+</svg>
