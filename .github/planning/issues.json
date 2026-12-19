@@ -1,0 +1,399 @@
+[
+  {
+    "title": "Publier la documentation en ligne",
+    "body": "## Contexte\n\nLa documentation Diátaxis existe dans docs/ mais n'est lisible que sur GitHub.\n\n## Tâches\n\n- [ ] Choisir le générateur (mdBook recommandé, cohérent avec l'écosystème Rust)\n- [ ] Ajouter un workflow qui construit et publie sur GitHub Pages\n- [ ] Vérifier les liens relatifs en CI\n\n## Critères d'acceptation\n\n- Le site est accessible depuis le README\n- Un lien cassé fait échouer la CI\n\n## Références\n\n- `docs/README.md`\n- `docs/STYLE.md`\n",
+    "labels": [
+      "type:docs",
+      "type:infra",
+      "priority:P2"
+    ],
+    "milestone": 1
+  },
+  {
+    "title": "Clôturer la Phase 0 et publier la version 0.0.1",
+    "body": "## Contexte\n\nToutes les cases de la Phase 0 de la roadmap sont cochées. Il reste à marquer le jalon.\n\n## Tâches\n\n- [ ] Mettre à jour CHANGELOG.md\n- [ ] Passer la Phase 0 à Terminée dans docs/roadmap/ROADMAP.md\n- [ ] Créer le tag v0.0.1 et la release GitHub\n\n## Critères d'acceptation\n\n- Le tag v0.0.1 existe\n- La roadmap indique Phase 0 terminée\n\n## Références\n\n- `docs/roadmap/ROADMAP.md`\n- `CHANGELOG.md`\n",
+    "labels": [
+      "type:infra",
+      "priority:P1"
+    ],
+    "milestone": 1
+  },
+  {
+    "title": "Créer la crate torkitt-types",
+    "body": "## Contexte\n\nTypes fondamentaux partagés par tous les moteurs (Core Engine E01).\n\n## Tâches\n\n- [ ] Créer crates/core/torkitt-types et l'ajouter au workspace\n- [ ] Définir les types de base : noms qualifiés, chemins de modules, cibles, modes de compilation\n- [ ] Implémenter serde pour tous les types publics\n- [ ] Documenter chaque type public avec un exemple (doctest)\n\n## Critères d'acceptation\n\n- cargo test et cargo doc passent sans avertissement\n- Aucune dépendance vers un moteur spécialisé\n\n## Références\n\n- `docs/explanation/architecture/CORE.md`\n- `docs/how-to/add-a-crate.md`\n",
+    "labels": [
+      "type:feature",
+      "area:core",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Créer la crate torkitt-error (erreurs et diagnostics)",
+    "body": "## Contexte\n\nModèle d'erreurs unique : codes stables, sévérité, position source, suggestions.\n\n## Tâches\n\n- [ ] Créer crates/core/torkitt-error avec thiserror\n- [ ] Définir Diagnostic (code TKxxxx, sévérité, message, span, notes, aide)\n- [ ] Rendu lisible en terminal et sortie JSON pour les outils\n- [ ] Établir le registre des codes d'erreur dans docs/reference\n\n## Critères d'acceptation\n\n- Chaque erreur a un code stable et documenté\n- Sortie JSON testée par snapshot\n\n## Références\n\n- `docs/explanation/architecture/CORE.md`\n",
+    "labels": [
+      "type:feature",
+      "area:core",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Créer la crate torkitt-config (torkitt.toml)",
+    "body": "## Contexte\n\nConfiguration unifiée d'un projet TORKITT, fusion fichier, variables d'environnement et options CLI.\n\n## Tâches\n\n- [ ] Définir le format torkitt.toml et son schéma dans schemas/configuration\n- [ ] Charger, valider et fusionner (fichier, env TORKITT_*, CLI)\n- [ ] Messages d'erreur via torkitt-error avec position dans le fichier\n\n## Critères d'acceptation\n\n- Un torkitt.toml invalide produit un diagnostic précis\n- Le schéma est validé en CI\n\n## Références\n\n- `schemas/configuration`\n- `docs/how-to/validate-schemas.md`\n",
+    "labels": [
+      "type:feature",
+      "area:core",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Squelette de la CLI torkitt (clap, options globales)",
+    "body": "## Contexte\n\nBinaire torkitt avec l'interface cible décrite dans la référence CLI.\n\n## Tâches\n\n- [ ] Créer crates/tooling/torkitt-cli (binaire torkitt)\n- [ ] Options globales : --target, --mode, -v/-q, --help, --version\n- [ ] Journalisation avec tracing selon la verbosité\n- [ ] Codes de sortie documentés\n\n## Critères d'acceptation\n\n- torkitt --help liste les commandes prévues\n- Tests d'intégration CLI (assert_cmd)\n\n## Références\n\n- `docs/reference/cli.md`\n",
+    "labels": [
+      "type:feature",
+      "area:cli",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Commandes torkitt new et torkitt init",
+    "body": "## Contexte\n\nCréer un projet minimal à partir d'un modèle.\n\n## Tâches\n\n- [ ] new <nom> crée un dossier avec torkitt.toml, un UAG minimal et un module Rust\n- [ ] init fait de même dans le dossier courant sans écraser l'existant\n- [ ] Modèles stockés dans templates/\n\n## Critères d'acceptation\n\n- Le projet généré passe torkitt check\n- init refuse d'écraser un fichier existant\n\n## Références\n\n- `docs/reference/cli.md`\n- `templates/`\n",
+    "labels": [
+      "type:feature",
+      "area:cli",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Commande torkitt check",
+    "body": "## Contexte\n\nVérifier la configuration et la structure du projet. Sera étendue à l'UAG et l'UAC en Phase 2.\n\n## Tâches\n\n- [ ] Valider torkitt.toml\n- [ ] Vérifier la présence des modules déclarés\n- [ ] Afficher les diagnostics et retourner un code non nul en cas d'erreur\n\n## Critères d'acceptation\n\n- check sur un projet généré réussit\n- check sur un projet cassé échoue avec diagnostics\n\n## Références\n\n- `docs/reference/cli.md`\n",
+    "labels": [
+      "type:feature",
+      "area:cli",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Commandes torkitt build, run, test et dev (délégation à Cargo)",
+    "body": "## Contexte\n\nAvant le compilateur TORKITT (Phase 3), ces commandes délèguent aux toolchains existantes (ADR 0009).\n\n## Tâches\n\n- [ ] build et run appellent cargo pour les modules Rust\n- [ ] test lance les tests du projet\n- [ ] dev relance à chaque modification de fichier\n\n## Critères d'acceptation\n\n- torkitt run exécute l'application générée par new\n- Les erreurs Cargo sont relayées comme diagnostics\n\n## Références\n\n- `docs/adr/0009-reuse-external-toolchains.md`\n",
+    "labels": [
+      "type:feature",
+      "area:cli",
+      "priority:P1",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Commande torkitt doctor",
+    "body": "## Contexte\n\nDiagnostiquer l'environnement (toolchains installées, versions, PATH).\n\n## Tâches\n\n- [ ] Détecter Rust, Cargo, Python, Node, Java\n- [ ] Afficher un rapport lisible et JSON\n\n## Critères d'acceptation\n\n- doctor signale une toolchain manquante avec une aide\n\n## Références\n\n- `docs/reference/cli.md`\n",
+    "labels": [
+      "type:feature",
+      "area:cli",
+      "priority:P2"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Gestion des modules d'un projet",
+    "body": "## Contexte\n\nUn projet est découpé en modules déclarés et découverts automatiquement.\n\n## Tâches\n\n- [ ] Déclaration des modules dans torkitt.toml\n- [ ] Découverte et résolution des chemins\n- [ ] Détection des doublons et cycles simples\n\n## Critères d'acceptation\n\n- Un module manquant ou dupliqué produit un diagnostic\n\n## Références\n\n- `docs/explanation/architecture/CORE.md`\n",
+    "labels": [
+      "type:feature",
+      "area:core",
+      "priority:P1",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Exemple hello-world et tutoriel de démarrage",
+    "body": "## Contexte\n\nDémontrer la Phase 1 de bout en bout.\n\n## Tâches\n\n- [ ] Créer examples/hello-world généré par torkitt new\n- [ ] Mettre à jour docs/tutorials/getting-started.md\n- [ ] Tester l'exemple en CI\n\n## Critères d'acceptation\n\n- Le tutoriel fonctionne tel quel sur Linux, macOS et Windows\n\n## Références\n\n- `docs/tutorials/getting-started.md`\n- `examples/`\n",
+    "labels": [
+      "type:docs",
+      "priority:P1",
+      "mvp-0.1"
+    ],
+    "milestone": 2
+  },
+  {
+    "title": "Finaliser le schéma UAG v1",
+    "body": "## Contexte\n\nPasser le brouillon v1 de schemas/uag à une version stable pour le MVP.\n\n## Tâches\n\n- [ ] Nœuds : application, module, service, dépendance\n- [ ] Arêtes et attributs\n- [ ] Règles de versionnement (ADR 0014)\n- [ ] Exemples valides et invalides\n\n## Critères d'acceptation\n\n- Le schéma est validé en CI sur les exemples\n- Une ADR ou une note de version décrit les choix\n\n## Références\n\n- `schemas/uag`\n- `docs/reference/uag/README.md`\n- `docs/adr/0006-uag-central-model.md`\n",
+    "labels": [
+      "type:spec",
+      "area:uag",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 3
+  },
+  {
+    "title": "Créer la crate torkitt-graph (modèle UAG en mémoire)",
+    "body": "## Contexte\n\nReprésentation typée du graphe applicatif.\n\n## Tâches\n\n- [ ] Créer crates/graph/torkitt-graph\n- [ ] Charger un UAG depuis YAML/JSON\n- [ ] API de parcours (voisins, dépendances, ordre topologique)\n\n## Critères d'acceptation\n\n- Aller-retour chargement et sérialisation sans perte\n\n## Références\n\n- `docs/reference/uag/README.md`\n",
+    "labels": [
+      "type:feature",
+      "area:uag",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 3
+  },
+  {
+    "title": "Validation des dépendances UAG (torkitt-graph-validator)",
+    "body": "## Contexte\n\nDétecter cycles, références manquantes et violations de couches.\n\n## Tâches\n\n- [ ] Détection de cycles avec chemin complet dans le diagnostic\n- [ ] Références inexistantes\n- [ ] Règles de couches configurables\n\n## Critères d'acceptation\n\n- Chaque règle a un test positif et négatif\n\n## Références\n\n- `docs/explanation/architecture/OVERVIEW.md`\n",
+    "labels": [
+      "type:feature",
+      "area:uag",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 3
+  },
+  {
+    "title": "Commande torkitt graph",
+    "body": "## Contexte\n\nInspecter l'UAG d'un projet.\n\n## Tâches\n\n- [ ] Affichage arborescent\n- [ ] Export DOT et JSON\n- [ ] Intégrer la validation UAG à torkitt check\n\n## Critères d'acceptation\n\n- torkitt graph --format dot produit un fichier lisible par Graphviz\n\n## Références\n\n- `docs/reference/cli.md`\n",
+    "labels": [
+      "type:feature",
+      "area:cli",
+      "area:uag",
+      "priority:P1"
+    ],
+    "milestone": 3
+  },
+  {
+    "title": "Finaliser le schéma UAC v1 (contrats de fonctions et services)",
+    "body": "## Contexte\n\nContrats universels indépendants du langage.\n\n## Tâches\n\n- [ ] Types de données portables\n- [ ] Contrats de fonctions (entrées, sorties, erreurs)\n- [ ] Contrats de services\n- [ ] Compatibilité de versions via SchemaVersion\n\n## Critères d'acceptation\n\n- Le schéma est validé en CI\n- Exemples dans docs/reference/uac\n\n## Références\n\n- `schemas/uac`\n- `docs/reference/uac/README.md`\n- `docs/adr/0007-uac-universal-contracts.md`\n",
+    "labels": [
+      "type:spec",
+      "area:uac",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 3
+  },
+  {
+    "title": "Créer la crate torkitt-contract et le validateur",
+    "body": "## Contexte\n\nCharger et valider les contrats UAC.\n\n## Tâches\n\n- [ ] Créer crates/contracts/torkitt-contract et torkitt-contract-validator\n- [ ] Vérification des types et des références\n- [ ] Détection des changements incompatibles entre deux versions\n\n## Critères d'acceptation\n\n- Un changement cassant est signalé avec un diagnostic clair\n\n## Références\n\n- `docs/reference/uac/README.md`\n",
+    "labels": [
+      "type:feature",
+      "area:uac",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 3
+  },
+  {
+    "title": "Registre des contrats (torkitt-contract-registry)",
+    "body": "## Contexte\n\nIndexer les contrats d'un projet et les relier aux services de l'UAG.\n\n## Tâches\n\n- [ ] Index local par nom et version\n- [ ] Liaison service UAG vers contrat UAC\n- [ ] Commande torkitt contract list/show\n\n## Critères d'acceptation\n\n- Un service sans contrat est signalé par check\n\n## Références\n\n- `docs/reference/cli.md`\n",
+    "labels": [
+      "type:feature",
+      "area:uac",
+      "priority:P1",
+      "mvp-0.1"
+    ],
+    "milestone": 3
+  },
+  {
+    "title": "Suite de conformité UAG et UAC",
+    "body": "## Contexte\n\nTests de conformité indépendants de l'implémentation.\n\n## Tâches\n\n- [ ] Cas valides et invalides dans conformance/uag et conformance/uac\n- [ ] Exécuteur lancé en CI\n\n## Critères d'acceptation\n\n- La CI échoue si un cas de conformité régresse\n\n## Références\n\n- `conformance/`\n",
+    "labels": [
+      "type:test",
+      "area:uag",
+      "area:uac",
+      "priority:P1",
+      "mvp-0.1"
+    ],
+    "milestone": 3
+  },
+  {
+    "title": "Parsing et AST initial",
+    "body": "## Contexte\n\nPremière étape du compilateur hybride.\n\n## Tâches\n\n- [ ] Crates torkitt-lexer, torkitt-parser, torkitt-ast\n- [ ] Récupération d'erreurs et positions source\n\n## Critères d'acceptation\n\n- Tests de parsing sur des exemples réels\n\n## Références\n\n- `docs/explanation/compiler/README.md`\n",
+    "labels": [
+      "type:feature",
+      "area:compiler",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 4
+  },
+  {
+    "title": "Analyse sémantique et validation",
+    "body": "## Contexte\n\nRésolution des noms et vérification des types, en s'appuyant sur l'UAG et l'UAC.\n\n## Tâches\n\n- [ ] Crate torkitt-semantic\n- [ ] Vérification croisée avec les contrats\n\n## Critères d'acceptation\n\n- Les erreurs sémantiques ont des codes stables\n\n## Références\n\n- `docs/explanation/compiler/README.md`\n",
+    "labels": [
+      "type:feature",
+      "area:compiler",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 4
+  },
+  {
+    "title": "TIR initiale",
+    "body": "## Contexte\n\nReprésentation intermédiaire propriétaire (ADR 0008).\n\n## Tâches\n\n- [ ] Crate torkitt-ir\n- [ ] Format textuel pour le débogage\n- [ ] Abaissement depuis l'AST\n\n## Critères d'acceptation\n\n- Tests snapshot de la TIR\n\n## Références\n\n- `docs/adr/0008-proprietary-tir.md`\n",
+    "labels": [
+      "type:feature",
+      "area:compiler",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 4
+  },
+  {
+    "title": "Backend natif et production d'artefact",
+    "body": "## Contexte\n\nGénérer un exécutable natif, en réutilisant les toolchains existantes.\n\n## Tâches\n\n- [ ] Crate torkitt-codegen\n- [ ] torkitt build produit un artefact natif\n\n## Critères d'acceptation\n\n- Un binaire natif est produit et exécuté en CI\n\n## Références\n\n- `docs/adr/0003-hybrid-compiler.md`\n",
+    "labels": [
+      "type:feature",
+      "area:compiler",
+      "priority:P1",
+      "mvp-0.1"
+    ],
+    "milestone": 4
+  },
+  {
+    "title": "Runtime natif",
+    "body": "## Contexte\n\nExécution native stable et mesurable.\n\n## Tâches\n\n- [ ] Crates torkitt-runtime et torkitt-runtime-native\n- [ ] Cycle de vie des services\n- [ ] Benchmarks initiaux\n\n## Critères d'acceptation\n\n- Benchmarks reproductibles publiés (ADR 0016)\n\n## Références\n\n- `docs/explanation/architecture/RUNTIME.md`\n",
+    "labels": [
+      "type:feature",
+      "area:runtime",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 4
+  },
+  {
+    "title": "Compilation incrémentale initiale",
+    "body": "## Contexte\n\nNe recompiler que ce qui a changé (ADR 0015).\n\n## Tâches\n\n- [ ] Cache par module\n- [ ] Invalidation par empreinte\n\n## Critères d'acceptation\n\n- Une recompilation sans changement est quasi instantanée\n\n## Références\n\n- `docs/adr/0015-incremental-compilation.md`\n",
+    "labels": [
+      "type:feature",
+      "area:compiler",
+      "priority:P2"
+    ],
+    "milestone": 4
+  },
+  {
+    "title": "Serveur HTTP et routes",
+    "body": "## Contexte\n\nBackend Engine minimal pour le MVP.\n\n## Tâches\n\n- [ ] Serveur HTTP async (tokio)\n- [ ] Routing et middleware\n- [ ] Sérialisation JSON\n\n## Critères d'acceptation\n\n- Un service déclaré dans l'UAG répond en HTTP\n\n## Références\n\n- `docs/explanation/architecture/ENGINES.md`\n",
+    "labels": [
+      "type:feature",
+      "area:backend",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 5
+  },
+  {
+    "title": "APIs générées à partir des contrats UAC",
+    "body": "## Contexte\n\nExposer automatiquement un contrat de service en API HTTP.\n\n## Tâches\n\n- [ ] Génération des routes depuis l'UAC\n- [ ] Validation des entrées selon le contrat\n\n## Critères d'acceptation\n\n- Une requête invalide est rejetée avec une erreur conforme au contrat\n\n## Références\n\n- `docs/reference/uac/README.md`\n",
+    "labels": [
+      "type:feature",
+      "area:backend",
+      "area:uac",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 5
+  },
+  {
+    "title": "Data Engine : SQLite et PostgreSQL",
+    "body": "## Contexte\n\nConnecter une base de données à une application TORKITT.\n\n## Tâches\n\n- [ ] Configuration des connexions dans torkitt.toml\n- [ ] Pilotes SQLite et PostgreSQL\n- [ ] Migrations\n- [ ] Gestion des entités\n\n## Critères d'acceptation\n\n- Tests d'intégration sur les deux bases en CI\n\n## Références\n\n- `docs/explanation/architecture/ENGINES.md`\n",
+    "labels": [
+      "type:feature",
+      "area:data",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 5
+  },
+  {
+    "title": "Sécurité : authentification et permissions initiales",
+    "body": "## Contexte\n\nSecurity Engine minimal pour le MVP.\n\n## Tâches\n\n- [ ] Authentification par jeton\n- [ ] Permissions déclarées dans les contrats\n- [ ] Middleware d'autorisation\n\n## Critères d'acceptation\n\n- Un appel non autorisé est refusé\n\n## Références\n\n- `docs/explanation/architecture/SECURITY.md`\n",
+    "labels": [
+      "type:feature",
+      "area:security",
+      "priority:P1",
+      "mvp-0.1"
+    ],
+    "milestone": 5
+  },
+  {
+    "title": "Exemples rest-api et database",
+    "body": "## Contexte\n\nDémontrer le backend de bout en bout.\n\n## Tâches\n\n- [ ] examples/rest-api\n- [ ] examples/database\n- [ ] Tests en CI\n\n## Critères d'acceptation\n\n- Les exemples tournent en CI\n\n## Références\n\n- `examples/`\n",
+    "labels": [
+      "type:docs",
+      "type:test",
+      "priority:P1",
+      "mvp-0.1"
+    ],
+    "milestone": 5
+  },
+  {
+    "title": "Adaptateur Python (premier langage tiers)",
+    "body": "## Contexte\n\nAppeler une implémentation Python depuis un service TORKITT, critère 8 de la démonstration MVP.\n\n## Tâches\n\n- [ ] Crate torkitt-python\n- [ ] Liaison d'un contrat UAC à une fonction Python\n- [ ] Exemple examples/polyglot-app\n\n## Critères d'acceptation\n\n- Un service Rust appelle une fonction Python via son contrat\n\n## Références\n\n- `integrations/python`\n- `docs/how-to/add-a-language-integration.md`\n",
+    "labels": [
+      "type:feature",
+      "area:compat",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 6
+  },
+  {
+    "title": "Démonstration MVP 0.1 de bout en bout",
+    "body": "## Contexte\n\nValider les 9 critères de la démonstration MVP 0.1.\n\n## Tâches\n\n- [ ] Déclarer une application\n- [ ] Définir un service\n- [ ] Définir un contrat\n- [ ] Connecter une base de données\n- [ ] Générer ou enregistrer une API\n- [ ] Démarrer un serveur\n- [ ] Exécuter des tests\n- [ ] Appeler une implémentation écrite dans un autre langage\n- [ ] Produire un artefact natif\n\n## Critères d'acceptation\n\n- Un test d'intégration en CI couvre les 9 étapes\n- Release v0.1.0 publiée\n\n## Références\n\n- `docs/roadmap/ROADMAP.md`\n",
+    "labels": [
+      "type:test",
+      "type:epic",
+      "priority:P0",
+      "mvp-0.1"
+    ],
+    "milestone": 6
+  },
+  {
+    "title": "Intégrations C ABI, Java, JavaScript, WebAssembly et RPC",
+    "body": "## Contexte\n\nÉtendre la compatibilité polyglotte. À découper en issues dédiées au début de la phase.\n\n## Tâches\n\n- [ ] C ABI (torkitt-ffi)\n- [ ] Java\n- [ ] JavaScript\n- [ ] WebAssembly\n- [ ] RPC\n- [ ] Tests d'interopérabilité\n\n## Critères d'acceptation\n\n- Application utilisant au moins trois langages\n\n## Références\n\n- `docs/explanation/architecture/COMPATIBILITY.md`\n",
+    "labels": [
+      "type:epic",
+      "area:compat",
+      "priority:P1"
+    ],
+    "milestone": 6
+  },
+  {
+    "title": "UI Model et adaptateurs Web, Desktop, Mobile",
+    "body": "## Contexte\n\nÀ découper en issues dédiées au début de la phase.\n\n## Tâches\n\n- [ ] UI Model\n- [ ] Adaptateur Web\n- [ ] Adaptateur Desktop\n- [ ] Adaptateur Mobile\n- [ ] Graphics Engine\n- [ ] Événements et état\n\n## Critères d'acceptation\n\n- Première application multi-interface\n\n## Références\n\n- `docs/adr/0002-multi-ui.md`\n",
+    "labels": [
+      "type:epic",
+      "area:ui",
+      "priority:P1"
+    ],
+    "milestone": 7
+  },
+  {
+    "title": "Production et distribution (bêta)",
+    "body": "## Contexte\n\nÀ découper en issues dédiées au début de la phase.\n\n## Tâches\n\n- [ ] Security Engine avancé\n- [ ] Plugins isolés et versionnés (ADR 0013)\n- [ ] Observabilité\n- [ ] Packaging et Deployment Engine\n- [ ] Benchmarks et conformance suite\n- [ ] Documentation complète\n\n## Critères d'acceptation\n\n- Version bêta utilisable sur des projets réels\n\n## Références\n\n- `docs/roadmap/ROADMAP.md`\n",
+    "labels": [
+      "type:epic",
+      "priority:P1"
+    ],
+    "milestone": 8
+  },
+  {
+    "title": "Stabilisation TORKITT 1.0",
+    "body": "## Contexte\n\nÀ découper en issues dédiées au début de la phase.\n\n## Tâches\n\n- [ ] API publique stabilisée\n- [ ] Formats UAG/UAC versionnés\n- [ ] Toolchains certifiés\n- [ ] CI multiplateforme\n- [ ] Audit de sécurité\n- [ ] Benchmarks publiés\n- [ ] Politique de compatibilité et de support\n\n## Critères d'acceptation\n\n- Release v1.0.0\n\n## Références\n\n- `docs/roadmap/ROADMAP.md`\n",
+    "labels": [
+      "type:epic",
+      "priority:P1"
+    ],
+    "milestone": 9
+  }
+]

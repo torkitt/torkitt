@@ -1,0 +1,3 @@
+{
+  "body": "## Contexte\n\nLes commits arrivent sur des branches dédiées. main doit rester toujours compilable et vert en CI.\n\n## Tâches\n\n- [ ] Activer une règle de protection sur main (CI obligatoire, pas de push forcé)\n- [ ] Documenter le nommage des branches (phase-N-sujet, docs-sujet, fix-sujet) dans CONTRIBUTING.md\n- [ ] Ajouter un fichier CODEOWNERS\n\n## Critères d'acceptation\n\n- Un push direct cassé sur main est refusé\n- CONTRIBUTING.md décrit le flux\n\n## Références\n\n- `CONTRIBUTING.md`\n- `GOVERNANCE.md`\n"
+}

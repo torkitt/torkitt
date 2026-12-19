@@ -1,0 +1,19 @@
+name: Planning
+
+on:
+  push:
+    branches: [planning-issues]
+    paths: [".github/planning/**"]
+
+permissions:
+  issues: write
+
+jobs:
+  create-issues:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Créer les issues du planning
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/planning/create_issues.py
